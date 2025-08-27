@@ -93,6 +93,7 @@ export default function HomePage() {
   const [timeSlot, setTimeSlot] = useState('');
   const [bookingStep, setBookingStep] = useState(1);
   const [estimate, setEstimate] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
