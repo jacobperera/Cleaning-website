@@ -12,7 +12,8 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Textarea } from '@/components/ui/textarea';
 import { Separator } from '@/components/ui/separator';
-import { CalendarIcon, CheckCircle2, Clock, DollarSign, MapPin, Phone, Mail, Star, Shield, Leaf, Users, ArrowRight, Home, Building2, Sparkles, Zap } from 'lucide-react';
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from '@/components/ui/navigation-menu';
+import { CalendarIcon, CheckCircle2, Clock, DollarSign, MapPin, Phone, Mail, Star, Shield, Leaf, Users, ArrowRight, Home, Building2, Sparkles, Zap, Menu, X } from 'lucide-react';
 import { format } from 'date-fns';
 
 const services = [
