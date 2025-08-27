@@ -146,6 +146,337 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-background">
+      {/* Navigation Bar */}
+      <nav className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60 border-b border-border">
+        <div className="container mx-auto px-4">
+          <div className="flex items-center justify-between h-16">
+            {/* Logo */}
+            <div className="flex items-center">
+              <div className="flex-shrink-0">
+                <h1 className="text-2xl font-bold text-primary">
+                  <span className="text-blue-600">Sparkle</span> & <span className="text-green-600">Shine</span>
+                </h1>
+              </div>
+            </div>
+
+            {/* Desktop Navigation */}
+            <div className="hidden md:block">
+              <div className="ml-10 flex items-baseline space-x-8">
+                <a href="#services" className="text-gray-600 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">
+                  Services
+                </a>
+                <a href="#pricing" className="text-gray-600 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">
+                  Pricing
+                </a>
+                <a href="#about" className="text-gray-600 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">
+                  About
+                </a>
+                <a href="#testimonials" className="text-gray-600 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">
+                  Reviews
+                </a>
+                <a href="#faq" className="text-gray-600 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">
+                  FAQ
+                </a>
+                <a href="#contact" className="text-gray-600 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">
+                  Contact
+                </a>
+              </div>
+            </div>
+
+            {/* Desktop CTA Buttons */}
+            <div className="hidden md:flex items-center space-x-4">
+              <Button variant="outline" size="sm">
+                <Phone className="w-4 h-4 mr-2" />
+                (02) 1234 5678
+              </Button>
+              <Sheet>
+                <SheetTrigger asChild>
+                  <Button size="sm" className="bg-primary hover:bg-primary/90">
+                    Get Quote
+                  </Button>
+                </SheetTrigger>
+                <SheetContent className="w-full max-w-md">
+                  <SheetHeader>
+                    <SheetTitle>Get Your Instant Quote</SheetTitle>
+                    <SheetDescription>
+                      Complete these steps to get your personalized cleaning quote
+                    </SheetDescription>
+                  </SheetHeader>
+                  
+                  <div className="mt-6">
+                    {bookingStep === 1 && (
+                      <div className="space-y-4">
+                        <div>
+                          <Label htmlFor="service">Select Your Service</Label>
+                          <Select value={selectedService} onValueChange={setSelectedService}>
+                            <SelectTrigger className="w-full">
+                              <SelectValue placeholder="Choose a cleaning service" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {services.map((service) => (
+                                <SelectItem key={service.id} value={service.id}>
+                                  <div className="flex items-center">
+                                    <service.icon className="w-4 h-4 mr-2" />
+                                    {service.name} - {service.price}
+                                  </div>
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        
+                        {selectedService && (
+                          <>
+                            <div className="grid grid-cols-2 gap-4">
+                              <div>
+                                <Label htmlFor="bedrooms">Bedrooms</Label>
+                                <Select value={formData.bedrooms} onValueChange={(value) => setFormData({...formData, bedrooms: value})}>
+                                  <SelectTrigger>
+                                    <SelectValue placeholder="0" />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    {[0, 1, 2, 3, 4, 5].map(num => (
+                                      <SelectItem key={num} value={num.toString()}>{num}</SelectItem>
+                                    ))}
+                                  </SelectContent>
+                                </Select>
+                              </div>
+                              <div>
+                                <Label htmlFor="bathrooms">Bathrooms</Label>
+                                <Select value={formData.bathrooms} onValueChange={(value) => setFormData({...formData, bathrooms: value})}>
+                                  <SelectTrigger>
+                                    <SelectValue placeholder="0" />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    {[0, 1, 2, 3, 4].map(num => (
+                                      <SelectItem key={num} value={num.toString()}>{num}</SelectItem>
+                                    ))}
+                                  </SelectContent>
+                                </Select>
+                              </div>
+                            </div>
+                            
+                            <Button onClick={handleNext} className="w-full" disabled={!selectedService}>
+                              Continue to Date & Time
+                              <ArrowRight className="w-4 h-4 ml-2" />
+                            </Button>
+                          </>
+                        )}
+                      </div>
+                    )}
+                    
+                    {bookingStep === 2 && (
+                      <div className="space-y-4">
+                        <div>
+                          <Label>Select Date</Label>
+                          <Popover>
+                            <PopoverTrigger asChild>
+                              <Button variant="outline" className="w-full justify-start">
+                                <CalendarIcon className="mr-2 h-4 w-4" />
+                                {selectedDate ? format(selectedDate, 'PPP') : 'Pick a date'}
+                              </Button>
+                            </PopoverTrigger>
+                            <PopoverContent className="w-auto p-0">
+                              <Calendar
+                                mode="single"
+                                selected={selectedDate}
+                                onSelect={setSelectedDate}
+                                disabled={(date) => date < new Date() || date < new Date("1900-01-01")}
+                              />
+                            </PopoverContent>
+                          </Popover>
+                        </div>
+                        
+                        <div>
+                          <Label>Preferred Time</Label>
+                          <Select value={timeSlot} onValueChange={setTimeSlot}>
+                            <SelectTrigger>
+                              <SelectValue placeholder="Choose time slot" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="morning">Morning (8:00 AM - 12:00 PM)</SelectItem>
+                              <SelectItem value="afternoon">Afternoon (12:00 PM - 5:00 PM)</SelectItem>
+                              <SelectItem value="evening">Evening (5:00 PM - 8:00 PM)</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        
+                        <div className="bg-primary/10 p-4 rounded-lg">
+                          <div className="flex items-center justify-between">
+                            <span className="font-medium">Estimated Price:</span>
+                            <span className="text-2xl font-bold text-primary">${estimate}</span>
+                          </div>
+                          <p className="text-sm text-muted-foreground mt-1">
+                            Final price may vary based on property condition
+                          </p>
+                        </div>
+                        
+                        <div className="flex gap-2">
+                          <Button onClick={() => setBookingStep(1)} variant="outline" className="flex-1">
+                            Back
+                          </Button>
+                          <Button onClick={handleNext} className="flex-1" disabled={!selectedDate || !timeSlot}>
+                            Continue
+                          </Button>
+                        </div>
+                      </div>
+                    )}
+                    
+                    {bookingStep === 3 && (
+                      <div className="space-y-4">
+                        <div className="space-y-4">
+                          <div>
+                            <Label htmlFor="name">Full Name</Label>
+                            <Input 
+                              id="name" 
+                              value={formData.name}
+                              onChange={(e) => setFormData({...formData, name: e.target.value})}
+                              placeholder="Enter your full name" 
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="email">Email</Label>
+                            <Input 
+                              id="email" 
+                              type="email"
+                              value={formData.email}
+                              onChange={(e) => setFormData({...formData, email: e.target.value})}
+                              placeholder="Enter your email" 
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="phone">Phone</Label>
+                            <Input 
+                              id="phone" 
+                              value={formData.phone}
+                              onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                              placeholder="Enter your phone number" 
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="address">Property Address</Label>
+                            <Textarea 
+                              id="address" 
+                              value={formData.address}
+                              onChange={(e) => setFormData({...formData, address: e.target.value})}
+                              placeholder="Enter the full address for cleaning" 
+                            />
+                          </div>
+                          <div>
+                            <Label htmlFor="notes">Special Notes (Optional)</Label>
+                            <Textarea 
+                              id="notes" 
+                              value={formData.notes}
+                              onChange={(e) => setFormData({...formData, notes: e.target.value})}
+                              placeholder="Any special requirements or access instructions" 
+                            />
+                          </div>
+                        </div>
+                        
+                        <Separator />
+                        
+                        <div className="bg-muted p-4 rounded-lg">
+                          <h4 className="font-medium mb-2">Booking Summary</h4>
+                          <div className="space-y-1 text-sm">
+                            <div className="flex justify-between">
+                              <span>Service:</span>
+                              <span>{services.find(s => s.id === selectedService)?.name}</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Date:</span>
+                              <span>{selectedDate ? format(selectedDate, 'PPP') : ''}</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Time:</span>
+                              <span>{timeSlot}</span>
+                            </div>
+                            <Separator className="my-2" />
+                            <div className="flex justify-between font-medium">
+                              <span>Estimated Total:</span>
+                              <span>${estimate}</span>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div className="flex gap-2">
+                          <Button onClick={() => setBookingStep(2)} variant="outline" className="flex-1">
+                            Back
+                          </Button>
+                          <Button onClick={handleSubmit} className="flex-1">
+                            Book Now
+                          </Button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </SheetContent>
+              </Sheet>
+            </div>
+
+            {/* Mobile menu button */}
+            <div className="md:hidden">
+              <Button 
+                variant="ghost" 
+                size="sm"
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              >
+                {mobileMenuOpen ? (
+                  <X className="w-6 h-6" />
+                ) : (
+                  <Menu className="w-6 h-6" />
+                )}
+              </Button>
+            </div>
+          </div>
+
+          {/* Mobile Navigation Menu */}
+          {mobileMenuOpen && (
+            <div className="md:hidden">
+              <div className="px-2 pt-2 pb-3 space-y-1 bg-white border-t">
+                <a href="#services" className="text-gray-600 hover:text-primary block px-3 py-2 text-base font-medium">
+                  Services
+                </a>
+                <a href="#pricing" className="text-gray-600 hover:text-primary block px-3 py-2 text-base font-medium">
+                  Pricing
+                </a>
+                <a href="#about" className="text-gray-600 hover:text-primary block px-3 py-2 text-base font-medium">
+                  About
+                </a>
+                <a href="#testimonials" className="text-gray-600 hover:text-primary block px-3 py-2 text-base font-medium">
+                  Reviews
+                </a>
+                <a href="#faq" className="text-gray-600 hover:text-primary block px-3 py-2 text-base font-medium">
+                  FAQ
+                </a>
+                <a href="#contact" className="text-gray-600 hover:text-primary block px-3 py-2 text-base font-medium">
+                  Contact
+                </a>
+                <div className="pt-2 border-t">
+                  <Button variant="outline" size="sm" className="w-full mb-2">
+                    <Phone className="w-4 h-4 mr-2" />
+                    (02) 1234 5678
+                  </Button>
+                  <Sheet>
+                    <SheetTrigger asChild>
+                      <Button size="sm" className="w-full bg-primary hover:bg-primary/90">
+                        Get Quote
+                      </Button>
+                    </SheetTrigger>
+                    <SheetContent className="w-full max-w-md">
+                      <SheetHeader>
+                        <SheetTitle>Get Your Instant Quote</SheetTitle>
+                        <SheetDescription>
+                          Complete these steps to get your personalized cleaning quote
+                        </SheetDescription>
+                      </SheetHeader>
+                    </SheetContent>
+                  </Sheet>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </nav>
       {/* Hero Section */}
       <section className="relative bg-gradient-to-br from-blue-50 to-blue-100 py-20 lg:py-32">
         <div className="container mx-auto px-4">
