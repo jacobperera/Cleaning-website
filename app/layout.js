@@ -106,6 +106,7 @@ export default function RootLayout({ children }) {
       </head>
       <body className={inter.className}>
         {children}
+        <SpeedInsights />
       </body>
     </html>
   );
