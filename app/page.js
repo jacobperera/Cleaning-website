@@ -808,7 +808,49 @@ export default function HomePage() {
       </section>
 
       {/* How It Works */}
-      <section id="pricing" className="py-20 bg-muted/50">
+      <section id="about" className="py-20 bg-muted/50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl lg:text-5xl font-bold mb-6">Why Choose Sparkle & Shine?</h2>
+            <p className="text-xl text-muted-foreground">Professional cleaning services you can trust</p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8 mb-16">
+            <Card className="text-center">
+              <CardContent className="pt-8">
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Shield className="w-8 h-8 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3">Fully Insured & Bonded</h3>
+                <p className="text-muted-foreground">Complete peace of mind with comprehensive insurance coverage and bonded cleaners.</p>
+              </CardContent>
+            </Card>
+            
+            <Card className="text-center">
+              <CardContent className="pt-8">
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Users className="w-8 h-8 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3">Police-Checked Team</h3>
+                <p className="text-muted-foreground">All our cleaners undergo thorough police background checks for your security.</p>
+              </CardContent>
+            </Card>
+            
+            <Card className="text-center">
+              <CardContent className="pt-8">
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Leaf className="w-8 h-8 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3">Eco-Friendly Products</h3>
+                <p className="text-muted-foreground">We use environmentally safe cleaning products that are safe for your family and pets.</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing Section - How It Works */}
+      <section id="pricing" className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-5xl font-bold mb-6">How It Works</h2>
